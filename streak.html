@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp - Streak Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">InteractUp</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="immersion.html">Immersion</a></li>
+        <li><a href="booth.html">Speak Booth</a></li>
+        <li><a href="gallery.html">Event Gallery</a></li>
+        <li><a href="streak.html">Streak Arena</a></li>
+        <li><a href="matchmaker.html">Circle Matches</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="committee.html">Core Committee</a></li>
+        <li><a href="startup.html">Startup Launch</a></li>
+        <li><a href="nutrients.html">Mind Nutrients</a></li>
+        <li><a href="impact.html">Impact & Brand</a></li>
+      </ul>
+      <button class="auth-btn">Login</button>
+    </div>
+  </nav>
+
+  <section class="streak-system">
+    <div class="container">
+      <h2>Streak Rewards System</h2>
+      <p>Gamified progress with verified certificates</p>
+      
+      <div class="streak-display">
+        <div class="level">Level: Newcomer</div>
+        <div class="counter">Win Streak: 0</div>
+        <button class="btn-simulate btn-tertiary">Simulate Match</button>
+      </div>
+      
+      <div class="certificate-info">
+        <h3>Certificate System</h3>
+        <p>Every competition wins you a verified certificate</p>
+        <p>LinkedIn-verifiable ID included for resumes and job applications</p>
+        <p>Losing does NOT reset your rank! Your level is saved.</p>
+      </div>
+      
+      <div class="simulation-feed">
+        <h4>Win/Loss Simulation</h4>
+        <div class="sim-control">
+          <button class="btn-win btn-primary">Win Match</button>
+          <button class="btn-loss btn-secondary">Lose Match</button>
+        </div>
+        <div class="sim-results" id="simResults"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Streak simulation
+    const winBtn = document.querySelector('.btn-win');
+    const lossBtn = document.querySelector('.btn-loss');
+    const simResults = document.getElementById('simResults');
+    
+    function simulateMatch(isWin) {
+      const results = [
+        'Great speech! No filler words detected.',
+        'Good content but fast pace. Slow down next time.',
+        'Strong eye contact and confident delivery.',
+        'Consider adding more personal anecdotes.',
+        'Great use of gestures and body language.',
+        'Work on reducing pauses and silence.',
+        'Excellent engagement with the audience.',
+        'Topic was relevant and well-structured.'
+      ];
+      
+      const randomIdx = Math.floor(Math.random() * results.length);
+      const result = isWin ? results[randomIdx] : 'Keep practicing!';
+      
+      simResults.innerHTML = `<div class="result-card">
+        <h4>${isWin ? '🏆 Winner!' : '📈 Learning Moment'}</h4>
+        <p>${result}</p>
+        <p>Streak: <span id="streakCount">0</span></p>
+      </div>`;
+    }
+    
+    winBtn.addEventListener('click', () => simulateMatch(true));
+    lossBtn.addEventListener('click', () => simulateMatch(false));
+  </script>
+
+</body>
+</html>

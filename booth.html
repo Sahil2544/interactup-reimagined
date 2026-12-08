@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp - 30-Second Speaker Booth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">InteractUp</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="immersion.html">Immersion</a></li>
+        <li><a href="booth.html">Speak Booth</a></li>
+        <li><a href="gallery.html">Event Gallery</a></li>
+        <li><a href="streak.html">Streak Arena</a></li>
+        <li><a href="matchmaker.html">Circle Matches</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="committee.html">Core Committee</a></li>
+        <li><a href="startup.html">Startup Launch</a></li>
+        <li><a href="nutrients.html">Mind Nutrients</a></li>
+        <li><a href="impact.html">Impact & Brand</a></li>
+      </ul>
+      <button class="auth-btn">Login</button>
+    </div>
+  </nav>
+
+  <section class="speaker-booth">
+    <div class="container">
+      <h2>30-Second Speaker Booth</h2>
+      <p>Impromptu speaking challenge with real-time waveform analysis</p>
+      
+      <div class="challenge-area">
+        <button class="btn-start btn-tertiary">Start 30s Challenge</button>
+        <div class="timer">00:30</div>
+        <canvas class="waveform-canvas" id="waveformCanvas"></canvas>
+      </div>
+      
+      <div class="diagnostic-card">
+        <h3>Your Diagnostic</h3>
+        <p>Filler Words: <span id="fillerWords">2</span></p>
+        <p>Pace: <span id="pace">145 WPM</span></p>
+        <p>Confidence: <span id="confidence">85%</span></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Simple canvas waveform visualization
+    const canvas = document.getElementById('waveformCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = 100;
+    
+    function drawWaveform() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+      gradient.addColorStop(0, '#1E3A8A');
+      gradient.addColorStop(1, '#0D9488');
+      ctx.fillStyle = gradient;
+      
+      const bars = 50;
+      const barWidth = canvas.width / bars;
+      for (let i = 0; i < bars; i++) {
+        const height = 30 + Math.random() * 40;
+        ctx.fillRect(i * barWidth, canvas.height - barWidth, barWidth - 2, -height);
+      }
+    }
+    
+    drawWaveform();
+    
+    // Start challenge button handler
+    document.querySelector('.btn-start').addEventListener('click', () => {
+      alert('Starting 30-second impromptu speaking challenge...');
+    });
+  </script>
+
+</body>
+</html>
